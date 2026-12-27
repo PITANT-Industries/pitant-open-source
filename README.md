@@ -4,10 +4,13 @@ The shared site for PITANT’s public developer projects. [Browse the project hu
 
 | Project | Site | Source |
 | --- | --- | --- |
+| OPC UA PQC | [Experimental release, demo and test report](https://opensource.pitant.de/opc-ua-pqc/) | [PITANT-Industries/opc-ua-pqc](https://github.com/PITANT-Industries/opc-ua-pqc) |
 | PITANT Charts | [Chart catalog](https://opensource.pitant.de/charts/) | [PITANT-Industries/pitant-charts](https://github.com/PITANT-Industries/pitant-charts) |
 | PITANT File Icons | [File-format icon catalog](https://file.icons.pitant.de/) | [PITANT-Industries/pitant-file-icons](https://github.com/PITANT-Industries/pitant-file-icons) |
 
 The Pages workflow builds both catalogs from pinned revisions of their public repositories and serves them alongside the hub. The existing source repositories continue to own their packages and release history. The deployed Charts catalog includes its notices and licenses. The File Icons catalog includes its MIT license.
+
+The [OPC UA PQC page](site/opc-ua-pqc/index.html) is static. It links to the experimental release and the original test report. When updating the demo instructions, keep the release tag and source links in sync and preserve the revision associated with each report.
 
 ## Update a catalog
 

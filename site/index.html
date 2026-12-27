@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore PITANT’s open-source React chart catalog, WebGPU chart engine, and MIT-licensed SVG file-format icons for engineering, media, and documents.">
-  <title>PITANT Open Source | Charts and File Format Icons</title>
+  <meta name="description" content="Explore PITANT’s experimental post-quantum OPC UA client and server, React charts, WebGPU chart engine, and MIT-licensed SVG file icons.">
+  <title>PITANT Open Source | OPC UA PQC, Charts and File Icons</title>
   <link rel="canonical" href="https://opensource.pitant.de/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PITANT Open Source">
-  <meta property="og:title" content="PITANT Open Source | Charts and File Format Icons">
-  <meta property="og:description" content="Open-source React charts, industrial visualization, and SVG file-format icons from PITANT.">
+  <meta property="og:title" content="PITANT Open Source | OPC UA PQC, Charts and File Icons">
+  <meta property="og:description" content="Explore experimental post-quantum OPC UA communication, React charts, and SVG file icons from PITANT.">
   <meta property="og:url" content="https://opensource.pitant.de/">
   <link rel="icon" type="image/svg+xml" href="brand/pitant-favicon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -29,10 +29,25 @@
   <main class="wrap" id="main" tabindex="-1">
     <section class="intro" aria-labelledby="title">
       <h1 id="title">Open source</h1>
-      <p>Developer libraries for industrial visualization and file workflows.</p>
+      <p>Tools for industrial communication, data visualization, and file handling.</p>
     </section>
 
     <div class="projects">
+      <article class="project protocol" aria-labelledby="pqc-title">
+        <div class="protocol-preview">
+          <img src="preview/opc-ua-pqc.svg" alt="An OPC UA client and server exchanging messages over a SecureChannel" width="480" height="200">
+        </div>
+        <div class="project-details">
+          <h2 id="pqc-title">OPC UA PQC</h2>
+          <p>Experimental C client and server for testing post-quantum cryptography with OPC UA over <code>opc.tcp</code>.</p>
+          <nav class="project-actions" aria-label="OPC UA PQC links">
+            <a href="opc-ua-pqc/" class="project-link">Explore OPC UA PQC</a>
+            <a href="opc-ua-pqc/#test-report" class="source-link">Offline test report</a>
+            <a href="https://github.com/PITANT-Industries/opc-ua-pqc" class="source-link" aria-label="View OPC UA PQC source on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+
       <article class="project" aria-labelledby="charts-title">
         <div class="project-preview chart-preview">
           <img src="preview/process-chart.svg" alt="Illustrative process trace with upper and lower control limits" width="480" height="180">

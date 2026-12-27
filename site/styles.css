@@ -32,10 +32,21 @@ img { display: block; max-width: 100%; }
 main { padding-bottom: clamp(2.75rem, 8vw, 6.5rem); }
 .intro { padding-block: clamp(2.75rem, 7vw, 6.75rem) clamp(1.6rem, 4vw, 3.5rem); }
 h1 { margin: 0; font-size: clamp(3rem, 8.75vw, 7.2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
-.intro p { max-width: 38rem; margin: .9rem 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.5; }
+.intro p { max-width: 46rem; margin: .9rem 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.5; }
 
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.9vw, 2.25rem); }
 .project { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 9px; background: #fff; }
+.protocol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.protocol-preview {
+  display: grid;
+  place-items: center;
+  border-radius: 8px 0 0 8px;
+  padding: clamp(.5rem, 1.6vw, 1.25rem);
+  background: radial-gradient(circle, #315152 .8px, transparent 1px) center / 16px 16px #113032;
+}
+.protocol-preview img { width: min(100%, 30rem); height: auto; }
+.protocol .project-details { justify-content: center; }
+.protocol .project-actions { margin-top: 0; }
 .project-preview { display: grid; min-height: 11rem; aspect-ratio: 2.5; place-items: center; border-bottom: 1px solid var(--rule); border-radius: 8px 8px 0 0; }
 .chart-preview { padding-inline: clamp(.4rem, 2vw, 1.5rem); background: #f1f7f5; }
 .chart-preview img { width: min(100%, 30rem); height: auto; }
@@ -71,7 +82,8 @@ h1 { margin: 0; font-size: clamp(3rem, 8.75vw, 7.2rem); font-weight: 700; letter
 .star-link:hover { border-color: var(--green); color: var(--green-dark); background: #f1f7f5; }
 
 @media (max-width: 660px) {
-  .projects { grid-template-columns: minmax(0, 1fr); }
+  .projects, .protocol { grid-template-columns: minmax(0, 1fr); }
+  .protocol-preview { min-height: 9.5rem; border-radius: 8px 8px 0 0; }
   .project-preview { min-height: 9.5rem; }
   .icon-preview { padding-inline: clamp(1.2rem, 10vw, 3.5rem); }
 }
