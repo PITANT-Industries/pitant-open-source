@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPC UA PQC | PITANT Open Source</title>
+  <meta name="description" content="Try PITANT’s experimental post-quantum OPC UA client and server. Run the local C demo, read the offline test report, and contribute interoperability results.">
+  <link rel="canonical" href="https://opensource.pitant.de/opc-ua-pqc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PITANT Open Source">
+  <meta property="og:title" content="OPC UA PQC | PITANT Open Source">
+  <meta property="og:description" content="Run a post-quantum OPC UA demo on your own machine and see what still needs independent testing.">
+  <meta property="og:url" content="https://opensource.pitant.de/opc-ua-pqc/">
+  <link rel="icon" type="image/svg+xml" href="../brand/pitant-favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="../" aria-label="PITANT Open Source home">
+        <img class="brand-mark" src="../brand/pitant-icon.svg" alt="" width="23" height="17">
+        <img class="brand-wordmark" src="../brand/pitant-wordmark.svg" alt="" width="77" height="29">
+      </a>
+      <a class="organization" href="https://github.com/PITANT-Industries">PITANT on GitHub</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <a class="source-link back" href="../"><span aria-hidden="true">←</span> All projects</a>
+    <section class="overview" aria-labelledby="title">
+      <div>
+        <h1 id="title">OPC UA PQC</h1>
+        <p>This experimental fork of open62541 adds a post-quantum SecureChannel to a C client and server over <code>opc.tcp</code>. Use it for research and evaluation only.</p>
+        <nav class="project-actions" aria-label="OPC UA PQC links">
+          <a class="project-link" href="#demo">Run the demo</a>
+          <a class="source-link" href="https://github.com/PITANT-Industries/opc-ua-pqc/releases/tag/v0.1.0-experimental">v0.1.0-experimental <span aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://github.com/PITANT-Industries/opc-ua-pqc">View source <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="protocol-preview">
+        <img src="../preview/opc-ua-pqc.svg" alt="The OPC UA client and server exchange messages over a SecureChannel" width="480" height="200">
+      </div>
+    </section>
+
+    <section class="topic" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Run the local demo</h2>
+      <div>
+        <p>Use an isolated test environment with Git, CMake, a C compiler, Python 3.9 or later, and OpenSSL 3.5 or later with development headers.</p>
+        <pre><code>git clone --depth 1 --branch v0.1.0-experimental \
+  https://github.com/PITANT-Industries/opc-ua-pqc.git
+cd opc-ua-pqc
+python3 tests/pqc-live/demo/run.py</code></pre>
+        <p>The demo starts two processes on your machine with temporary credentials. The client reads <code>ServerStatus.State</code>, renews the channel token, and reads again in the same session. Both reads should return <code>Running</code>.</p>
+        <p>The demo repeats the exchange with a classical policy and checks that the post-quantum endpoint rejects an untrusted client certificate.</p>
+        <a href="https://github.com/PITANT-Industries/opc-ua-pqc/blob/075985ca7562b2c82f644529dff58311247ad8b8/tests/pqc-live/demo/README.md">Demo options and measurements <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="topic" id="test-report" aria-labelledby="report-title">
+      <h2 id="report-title">Offline test report</h2>
+      <div>
+        <p>On <time datetime="2026-12-27">27 December 2026</time>, @freezweb reported passing all three offline checks for <a href="https://github.com/PITANT-Industries/opc-ua-pqc/commit/075985ca7562b2c82f644529dff58311247ad8b8">commit <code>075985ca</code></a> on Ubuntu 26.04 (WSL, x86_64).</p>
+        <ul>
+          <li>Derived keys and initialization vectors matched in both directions.</li>
+          <li>The checker verified the signatures on the sample <code>OpenSecureChannel</code> request and response.</li>
+          <li>The checker accepted the first client message and the one after sequence rollover. It rejected an altered authentication tag.</li>
+        </ul>
+        <p>These checks use fixed examples from the release. They do not establish interoperability with a separately developed peer or performance on an industrial device.</p>
+        <a href="https://github.com/PITANT-Industries/opc-ua-pqc/issues/7#issuecomment-8122625661">Read the original report on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="topic" aria-labelledby="contribute-title">
+      <h2 id="contribute-title">Help test OPC UA PQC</h2>
+      <div>
+        <p>We welcome <a href="https://github.com/PITANT-Industries/opc-ua-pqc/issues/7">independent review of the protocol and implementation</a>. If you have a separate implementation of the <a href="https://github.com/PITANT-Industries/opc-ua-pqc/blob/075985ca7562b2c82f644529dff58311247ad8b8/doc/pqc-profile-02.md">draft-02 profile</a> or an industrial ARM gateway, please share your <a href="https://github.com/PITANT-Industries/opc-ua-pqc/issues/5">connection, read, and renewal measurements</a> with the platform, software versions, and steps to repeat the test.</p>
+        <a href="https://github.com/PITANT-Industries/opc-ua-pqc/security/advisories/new">Report a vulnerability privately <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
