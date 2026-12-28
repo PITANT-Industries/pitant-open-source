@@ -1,0 +1,35 @@
+.back { margin-top: clamp(1rem, 3vw, 2rem); }
+.overview, .topic { display: grid; gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); }
+.overview { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; padding-top: 1.5rem; }
+.overview h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.overview p { margin: 1rem 0 1.5rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.55; }
+.register-example { min-height: clamp(14rem, 23vw, 17rem); border-radius: 9px; }
+.status { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+.status span { margin-inline: .25rem; }
+.topic { grid-template-columns: 1fr minmax(0, 2fr); border-top: 1px solid var(--rule); color: var(--muted); line-height: 1.65; }
+.topic h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.15rem); letter-spacing: -.03em; line-height: 1.15; color: var(--ink); text-wrap: balance; }
+.topic h3 { margin: 1.65rem 0 .45rem; color: var(--ink); font-size: 1.12rem; letter-spacing: -.01em; }
+.topic p { margin: 0 0 1rem; }
+.topic p:last-child { margin-bottom: 0; }
+.topic a, .status a, summary { color: var(--green); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.topic a:hover, .status a:hover, summary:hover { color: var(--green-dark); text-decoration-thickness: 2px; }
+summary { cursor: pointer; padding-block: .45rem; }
+.topic ol { padding-left: 1.25rem; }
+.topic li { margin-bottom: .45rem; padding-left: .25rem; }
+.topic li::marker { color: var(--green); }
+strong { color: var(--ink); }
+code, kbd { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
+kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: .25rem; padding: .12em .35em; }
+pre { margin: .9rem 0; padding: 1.1rem; background: #edf5f2; color: var(--green-dark); border-radius: 6px; white-space: pre-wrap; font-size: 1rem; }
+.guides { margin: 0; }
+.guides > div { display: grid; grid-template-columns: 11rem 1fr; gap: .75rem; }
+.guides > div + div { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 1rem; }
+.guides dd { margin: 0; }
+
+@media (max-width: 800px) {
+  .overview, .topic { grid-template-columns: minmax(0, 1fr); }
+  .topic { gap: 1rem; }
+}
+@media (max-width: 540px) {
+  .guides > div { grid-template-columns: 1fr; gap: .2rem; }
+}
