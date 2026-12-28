@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FieldPoll for industrial diagnostics | PITANT Open Source</title>
+  <meta name="description" content="Build FieldPoll from source, try a Modbus register write with the local simulator, and explore the desktop app, Rust CLI, MCP server and SDK.">
+  <link rel="canonical" href="https://opensource.pitant.de/fieldpoll/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PITANT Open Source">
+  <meta property="og:title" content="FieldPoll for industrial diagnostics | PITANT Open Source">
+  <meta property="og:description" content="Try a Modbus read and write on your own machine. Explore FieldPoll’s desktop app, Rust CLI, MCP server and SDK.">
+  <meta property="og:url" content="https://opensource.pitant.de/fieldpoll/">
+  <link rel="icon" type="image/svg+xml" href="../brand/pitant-favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="../" aria-label="PITANT Open Source home">
+        <img class="brand-mark" src="../brand/pitant-icon.svg" alt="" width="23" height="17">
+        <img class="brand-wordmark" src="../brand/pitant-wordmark.svg" alt="" width="77" height="29">
+      </a>
+      <a class="organization" href="https://github.com/PITANT-Industries">PITANT on GitHub</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <a class="source-link back" href="../"><span aria-hidden="true">←</span> All projects</a>
+    <section class="overview" aria-labelledby="title">
+      <div>
+        <h1 id="title">FieldPoll</h1>
+        <p>Inspect Modbus registers and trace MQTT messages in the desktop app. Try a register write without hardware using the built-in simulator in the app or the Rust CLI.</p>
+        <nav class="project-actions" aria-label="FieldPoll links">
+          <a class="project-link" href="#simulator">Try the local simulator</a>
+          <a class="source-link" href="https://github.com/PITANT-Industries/FieldPoll">View source <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="status">Development source <span aria-hidden="true">·</span> <a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/LICENSE">Apache-2.0</a></div>
+      </div>
+      <figure class="register-example">
+        <figcaption>
+          <span class="register-source">
+            <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path fill="#08EB84" d="M14 12H91L76 30H34V45H67L52 63H34V82L14 95Z"/><circle cx="78" cy="54" r="10" fill="#F4F9F7"/></svg>
+            Local simulator
+          </span>
+          <span class="function-code">Modbus FC 23</span>
+        </figcaption>
+        <table aria-label="Example holding register values in a single read and write transaction">
+          <thead>
+            <tr><th scope="col">Offset</th><th scope="col">Write</th><th scope="col">Readback</th><th scope="col">Hex</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">30</th><td>200</td><td>200</td><td>00C8</td></tr>
+            <tr><th scope="row">31</th><td>201</td><td>201</td><td>00C9</td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </section>
+
+    <section class="topic" id="simulator" aria-labelledby="simulator-title">
+      <h2 id="simulator-title">Write two registers and read them back</h2>
+      <div>
+        <p>Use the built-in Modbus simulator to check a write in one transaction. This example uses the <a href="https://github.com/PITANT-Industries/FieldPoll/tree/d95a26954b87edadf9240b1aea39ee52697827f3">development source at <code>d95a2695</code></a>. There’s no packaged release to download.</p>
+        <h3>1. Build the CLI</h3>
+        <p>Install Git and stable Rust with Cargo. Check the <a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/BUILD.md">build guide</a> for platform prerequisites.</p>
+        <pre><code>git clone https://github.com/PITANT-Industries/FieldPoll.git
+cd FieldPoll
+git switch --detach d95a26954b87edadf9240b1aea39ee52697827f3
+cargo build --release -p fieldpoll-cli</code></pre>
+        <h3>2. Run the example</h3>
+        <p>From the repository root on Linux or macOS, run this command with the default Cargo output directory.</p>
+        <pre><code>./target/release/fieldpoll read-write --address 30 --quantity 2 --write-address 30 --values 200,201</code></pre>
+        <details>
+          <summary>Windows PowerShell command</summary>
+          <pre><code>.\target\release\fieldpoll.exe read-write --address 30 --quantity 2 --write-address 30 --values 200,201</code></pre>
+        </details>
+        <h3>3. Check the readback</h3>
+        <p>Modbus function code 23 writes <code>200</code> and <code>201</code> to holding register offsets <code>30</code> and <code>31</code>, then reads both back. Expect the same two values in that order. The hexadecimal equivalents are <code>00C8</code> and <code>00C9</code>.</p>
+        <p>Each CLI invocation starts a fresh simulator. To keep changes between calls, use a single MCP session.</p>
+      </div>
+    </section>
+
+    <section class="topic" aria-labelledby="desktop-title">
+      <h2 id="desktop-title">Follow a write in the desktop app</h2>
+      <div>
+        <p>After you <a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/BUILD.md#run-and-test">build and start the desktop app</a>, check that the toolbar says <strong>Local simulator</strong>. The desktop has its own simulator state.</p>
+        <ol>
+          <li>Select a holding register, press <kbd>F2</kbd>, enter a value and choose <strong>Write</strong>.</li>
+          <li>Open <strong>Communication</strong> to see the write acknowledgement (FC 06).</li>
+          <li>Check the next read (FC 03) in the grid. Reconnect the simulator to reset its values.</li>
+        </ol>
+        <p>For a separate client and server, follow the <a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/README.md#try-two-modbus-workspaces">two-workspace example</a>.</p>
+      </div>
+    </section>
+
+    <section class="topic" aria-labelledby="guides-title">
+      <h2 id="guides-title">Developer guides</h2>
+      <div>
+        <dl class="guides">
+          <div>
+            <dt><a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/AGENTS-API.md">CLI and MCP</a></dt>
+            <dd>Run a single command or keep the simulator open across several calls to the MCP server.</dd>
+          </div>
+          <div>
+            <dt><a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/README.md#local-mqtt-workspace">MQTT workspace</a></dt>
+            <dd>Subscribe to a test topic and compare message payloads on a local broker.</dd>
+          </div>
+          <div>
+            <dt><a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/docs/UA-WORKBENCH.md">OPC UA workspace</a></dt>
+            <dd>Explore the desktop connection tools and the separate simulator.</dd>
+          </div>
+          <div>
+            <dt><a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/sdk/README.md">FieldPoll SDK</a></dt>
+            <dd>Call the shared Rust engine from your own application using the C header and example.</dd>
+          </div>
+          <div>
+            <dt><a href="https://github.com/PITANT-Industries/FieldPoll/blob/main/COVERAGE.md">Test coverage</a></dt>
+            <dd>Check which workflows have offline tests and which still need platform or equipment checks.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

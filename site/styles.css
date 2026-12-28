@@ -47,6 +47,31 @@ h1 { margin: 0; font-size: clamp(3rem, 8.75vw, 7.2rem); font-weight: 700; letter
 .protocol-preview img { width: min(100%, 30rem); height: auto; }
 .protocol .project-details { justify-content: center; }
 .protocol .project-actions { margin-top: 0; }
+.register-example {
+  display: grid;
+  align-content: center;
+  gap: clamp(.85rem, 2vw, 1.4rem);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem) clamp(.9rem, 3vw, 2.25rem);
+  border-radius: 8px 0 0 8px;
+  background: #0b191b;
+  color: #f4f9f7;
+  font-variant-numeric: tabular-nums;
+}
+.register-example figcaption, .register-source { display: flex; align-items: center; gap: .45rem; }
+.register-example figcaption { flex-wrap: wrap; justify-content: space-between; }
+.register-source { font-weight: 650; letter-spacing: -.015em; }
+.function-code { font: .8rem ui-monospace, monospace; color: #91e8bc; }
+.register-example table { border-collapse: collapse; width: 100%; }
+.register-example th, .register-example td { padding: .65rem 0; border-top: 1px solid #304648; text-align: right; }
+.register-example th:first-child { text-align: left; }
+.register-example thead { color: #bcd3ce; font-size: .8125rem; }
+.register-example thead th { font-weight: 500; }
+.register-example tbody { font: clamp(1rem, 1.75vw, 1.25rem) ui-monospace, monospace; }
+.register-example tbody th, .register-example td:last-child { color: #bcd3ce; font-weight: 400; }
+.register-example td:nth-child(3) { color: #08eb84; font-weight: 700; }
+.register-example tbody tr:last-child > * { padding-bottom: 0; }
 .project-preview { display: grid; min-height: 11rem; aspect-ratio: 2.5; place-items: center; border-bottom: 1px solid var(--rule); border-radius: 8px 8px 0 0; }
 .chart-preview { padding-inline: clamp(.4rem, 2vw, 1.5rem); background: #f1f7f5; }
 .chart-preview img { width: min(100%, 30rem); height: auto; }
@@ -84,6 +109,7 @@ h1 { margin: 0; font-size: clamp(3rem, 8.75vw, 7.2rem); font-weight: 700; letter
 @media (max-width: 660px) {
   .projects, .protocol { grid-template-columns: minmax(0, 1fr); }
   .protocol-preview { min-height: 9.5rem; border-radius: 8px 8px 0 0; }
+  .register-example { border-radius: 8px 8px 0 0; }
   .project-preview { min-height: 9.5rem; }
   .icon-preview { padding-inline: clamp(1.2rem, 10vw, 3.5rem); }
 }
